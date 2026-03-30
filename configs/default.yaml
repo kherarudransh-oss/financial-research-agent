@@ -1,0 +1,34 @@
+# Default configuration
+# Override any value via environment variables or a custom YAML:
+#   FRA_CONFIG=/path/to/custom.yaml python -m scripts.run_agent ...
+
+llm:
+  provider: "openai"
+  model: "gpt-4o"
+  temperature: 0.1
+  max_tokens: 4096
+
+embedding:
+  model_name: "BAAI/bge-small-en-v1.5"
+  device: "cpu"
+  batch_size: 64
+
+edgar:
+  user_agent: "FinResearchAgent research@example.com"
+  filing_types: ["10-K", "10-Q", "8-K"]
+  max_filings: 20
+  rate_limit_sleep: 0.12
+
+retriever:
+  collection_name: "sec_filings"
+  chunk_size: 1024
+  chunk_overlap: 128
+  top_k: 8
+  similarity_threshold: 0.35
+
+sentiment:
+  model_name: "ProsusAI/finbert"
+  device: "cpu"
+  batch_size: 32
+
+log_level: "INFO"
